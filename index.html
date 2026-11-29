@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Bites | Food Ordering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Campus Bites</h1>
+    <a class="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+  </header>
+
+  <div class="layout">
+    <main>
+      <h2 class="visually-hidden">Menu</h2>
+      <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+      <ul id="menu" class="menu"></ul>
+    </main>
+
+    <aside id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your order</h2>
+      <p id="cart-empty" class="muted">Your cart is empty. Add something from the menu.</p>
+      <ul id="cart-items" class="cart-items"></ul>
+
+      <dl id="summary" class="summary" hidden>
+        <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+        <div><dt>GST (5%)</dt><dd id="gst"></dd></div>
+        <div><dt>Delivery fee</dt><dd id="delivery"></dd></div>
+        <div class="grand"><dt>Total</dt><dd id="total"></dd></div>
+      </dl>
+      <button type="button" id="order-btn" hidden>Place order</button>
+      <button type="button" id="clear-btn" class="link" hidden>Empty cart</button>
+    </aside>
+  </div>
+
+  <div id="confirm" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box" tabindex="-1">
+      <h2 id="confirm-title">Order placed</h2>
+      <p id="confirm-id"></p>
+      <ul id="confirm-items" class="confirm-items"></ul>
+      <p id="confirm-total" class="grand-text"></p>
+      <p class="muted">This is a demo, so no real order was sent.</p>
+      <button type="button" id="confirm-close">Back to menu</button>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
